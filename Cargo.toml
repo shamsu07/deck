@@ -1,0 +1,54 @@
+[package]
+name = "deck"
+version = "0.1.0"
+edition = "2021"
+description = "Command your localhost - A TUI for managing local development services"
+license = "MIT"
+repository = "https://github.com/deck-dev/deck"
+keywords = ["tui", "procfile", "development", "terminal"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+# Async Runtime & Process Management
+tokio = { version = "1.47", features = ["full", "signal"] }
+
+# TUI & Rendering
+ratatui = { version = "0.26", features = ["serde"] }
+crossterm = "0.27"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Argument parsing
+clap = { version = "4.5", features = ["derive"] }
+
+# System monitoring
+sysinfo = "0.30"
+
+# Configuration
+toml = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+directories = "5.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time handling
+chrono = "0.4"
+
+# Environment variables
+dotenvy = "0.15"
+
+# Unix process management
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.10"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
